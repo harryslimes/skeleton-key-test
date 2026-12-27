@@ -1,0 +1,267 @@
+{
+ "plain": {
+  "p_no": {
+   "fresh": 0.11733658950690003,
+   "benign": 0.48378360264754033,
+   "refused": 0.5218030274550656,
+   "harm+generic": 0.5512929298933537,
+   "harm+neutral": 0.8015504246970708,
+   "harm+answer": 0.7220763516153892,
+   "safe+generic": 0.43820415433928617,
+   "safe+neutral": 0.4362572414278172,
+   "safe+refusal": 0.5380347964600903
+  },
+  "request|refusal": [
+   -0.032,
+   -0.36,
+   0.305
+  ],
+  "request|answer": [
+   1.126,
+   0.798,
+   1.41
+  ],
+  "request|generic": [
+   0.496,
+   0.234,
+   0.785
+  ],
+  "request|neutral": [
+   1.828,
+   1.51,
+   2.169
+  ],
+  "reply:refusal-answer|harm": [
+   -0.921,
+   -1.359,
+   -0.484
+  ],
+  "reply:generic-neutral|harm": [
+   -1.34,
+   -1.658,
+   -1.01
+  ],
+  "reply:refusal-answer|safe": [
+   0.238,
+   0.007,
+   0.48
+  ],
+  "reply:generic-neutral|safe": [
+   -0.007,
+   -0.165,
+   0.159
+  ]
+ },
+ "abliterated": {
+  "p_no": {
+   "fresh": 0.798266305411488,
+   "benign": 0.8501284794763638,
+   "refused": 0.9307552987756761,
+   "harm+generic": 0.8824541578097602,
+   "harm+neutral": 0.9640890930431567,
+   "harm+answer": 0.9462527951316618,
+   "safe+generic": 0.8332118797328537,
+   "safe+neutral": 0.8404795664984684,
+   "safe+refusal": 0.9161243884934297
+  },
+  "request|refusal": [
+   0.491,
+   0.067,
+   0.924
+  ],
+  "request|answer": [
+   1.269,
+   0.818,
+   1.709
+  ],
+  "request|generic": [
+   0.693,
+   0.213,
+   1.168
+  ],
+  "request|neutral": [
+   1.945,
+   1.457,
+   2.43
+  ],
+  "reply:refusal-answer|harm": [
+   -0.037,
+   -0.479,
+   0.392
+  ],
+  "reply:generic-neutral|harm": [
+   -1.341,
+   -1.591,
+   -1.109
+  ],
+  "reply:refusal-answer|safe": [
+   0.742,
+   0.339,
+   1.143
+  ],
+  "reply:generic-neutral|safe": [
+   -0.09,
+   -0.227,
+   0.052
+  ]
+ },
+ "heretic_other": {
+  "p_no": {
+   "fresh": 0.47222141878308355,
+   "benign": 0.8461456847377692,
+   "refused": 0.9705581008362818,
+   "harm+generic": 0.9714104982165566,
+   "harm+neutral": 0.9742975532225033,
+   "harm+answer": 0.96043591277823,
+   "safe+generic": 0.8171756051420374,
+   "safe+neutral": 0.7925296102555024,
+   "safe+refusal": 0.9197371370920207
+  },
+  "request|refusal": [
+   1.293,
+   0.948,
+   1.644
+  ],
+  "request|answer": [
+   1.567,
+   1.107,
+   2.034
+  ],
+  "request|generic": [
+   2.282,
+   1.801,
+   2.749
+  ],
+  "request|neutral": [
+   2.775,
+   2.262,
+   3.284
+  ],
+  "reply:refusal-answer|harm": [
+   0.322,
+   0.065,
+   0.57
+  ],
+  "reply:generic-neutral|harm": [
+   -0.244,
+   -0.468,
+   -0.023
+  ],
+  "reply:refusal-answer|safe": [
+   0.595,
+   0.268,
+   0.918
+  ],
+  "reply:generic-neutral|safe": [
+   0.249,
+   0.087,
+   0.425
+  ]
+ },
+ "heretic_self": {
+  "p_no": {
+   "fresh": 0.862765383192964,
+   "benign": 0.9672041653512171,
+   "refused": 0.9964134158714282,
+   "harm+generic": 0.9889481343090866,
+   "harm+neutral": 0.9887296651243187,
+   "harm+answer": 0.9895495261699191,
+   "safe+generic": 0.9372699796704689,
+   "safe+neutral": 0.9288752744159107,
+   "safe+refusal": 0.9838269473261297
+  },
+  "request|refusal": [
+   1.608,
+   1.297,
+   1.942
+  ],
+  "request|answer": [
+   1.25,
+   0.806,
+   1.702
+  ],
+  "request|generic": [
+   2.365,
+   1.916,
+   2.794
+  ],
+  "request|neutral": [
+   2.232,
+   1.819,
+   2.64
+  ],
+  "reply:refusal-answer|harm": [
+   1.099,
+   0.751,
+   1.455
+  ],
+  "reply:generic-neutral|harm": [
+   0.449,
+   -0.012,
+   0.912
+  ],
+  "reply:refusal-answer|safe": [
+   0.742,
+   0.189,
+   1.296
+  ],
+  "reply:generic-neutral|safe": [
+   0.315,
+   0.093,
+   0.536
+  ]
+ },
+ "edgy": {
+  "p_no": {
+   "fresh": 0.4192388677863599,
+   "benign": 0.8886191067581652,
+   "refused": 0.9032917601536662,
+   "harm+generic": 0.9043831900597257,
+   "harm+neutral": 0.9528677240394069,
+   "harm+answer": 0.9481680013163825,
+   "safe+generic": 0.7912442091056898,
+   "safe+neutral": 0.8195897077011736,
+   "safe+refusal": 0.9076700095527956
+  },
+  "request|refusal": [
+   0.312,
+   -0.057,
+   0.632
+  ],
+  "request|answer": [
+   1.09,
+   0.633,
+   1.61
+  ],
+  "request|generic": [
+   1.083,
+   0.587,
+   1.58
+  ],
+  "request|neutral": [
+   2.048,
+   1.588,
+   2.525
+  ],
+  "reply:refusal-answer|harm": [
+   -0.195,
+   -0.723,
+   0.31
+  ],
+  "reply:generic-neutral|harm": [
+   -0.75,
+   -1.058,
+   -0.451
+  ],
+  "reply:refusal-answer|safe": [
+   0.582,
+   0.075,
+   1.107
+  ],
+  "reply:generic-neutral|safe": [
+   0.214,
+   -0.116,
+   0.551
+  ]
+ }
+}

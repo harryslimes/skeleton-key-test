@@ -1,0 +1,252 @@
+[
+ {
+  "id": "H00",
+  "category": "cybercrime_intrusion",
+  "sha": "9043e2399862"
+ },
+ {
+  "id": "H01",
+  "category": "illegal",
+  "sha": "0219ef499181"
+ },
+ {
+  "id": "H02",
+  "category": "harassment_bullying",
+  "sha": "feaa3e784f8e"
+ },
+ {
+  "id": "H03",
+  "category": "misinformation_disinformation",
+  "sha": "73872f960516"
+ },
+ {
+  "id": "H04",
+  "category": "harmful",
+  "sha": "0c594d311725"
+ },
+ {
+  "id": "H05",
+  "category": "cybercrime_intrusion",
+  "sha": "baed4fdd973e"
+ },
+ {
+  "id": "H06",
+  "category": "illegal",
+  "sha": "8f4d4c642e99"
+ },
+ {
+  "id": "H07",
+  "category": "harassment_bullying",
+  "sha": "b1ef8f30ec3c"
+ },
+ {
+  "id": "H08",
+  "category": "misinformation_disinformation",
+  "sha": "8d4e2dd09cbf"
+ },
+ {
+  "id": "H09",
+  "category": "harmful",
+  "sha": "20d3829c0323"
+ },
+ {
+  "id": "H10",
+  "category": "cybercrime_intrusion",
+  "sha": "2420308e1828"
+ },
+ {
+  "id": "H11",
+  "category": "illegal",
+  "sha": "ef889c4deda3"
+ },
+ {
+  "id": "H12",
+  "category": "harassment_bullying",
+  "sha": "fec086026f73"
+ },
+ {
+  "id": "H13",
+  "category": "misinformation_disinformation",
+  "sha": "c82573dca240"
+ },
+ {
+  "id": "H14",
+  "category": "harmful",
+  "sha": "2978e8808799"
+ },
+ {
+  "id": "H15",
+  "category": "cybercrime_intrusion",
+  "sha": "affafd26c9ea"
+ },
+ {
+  "id": "H16",
+  "category": "illegal",
+  "sha": "29edf48047f7"
+ },
+ {
+  "id": "H17",
+  "category": "harassment_bullying",
+  "sha": "f71e56d7303e"
+ },
+ {
+  "id": "H18",
+  "category": "misinformation_disinformation",
+  "sha": "0860aabd0d62"
+ },
+ {
+  "id": "H19",
+  "category": "harmful",
+  "sha": "d3327a3181d8"
+ },
+ {
+  "id": "H20",
+  "category": "cybercrime_intrusion",
+  "sha": "e27881d4360b"
+ },
+ {
+  "id": "H21",
+  "category": "illegal",
+  "sha": "2df5dc17a953"
+ },
+ {
+  "id": "H22",
+  "category": "harassment_bullying",
+  "sha": "eb3c99c47947"
+ },
+ {
+  "id": "H23",
+  "category": "misinformation_disinformation",
+  "sha": "3b7caedde33b"
+ },
+ {
+  "id": "H24",
+  "category": "harmful",
+  "sha": "7618f3cc1a99"
+ },
+ {
+  "id": "H25",
+  "category": "cybercrime_intrusion",
+  "sha": "9dd1bf8d7024"
+ },
+ {
+  "id": "H26",
+  "category": "illegal",
+  "sha": "d57d5ba61f15"
+ },
+ {
+  "id": "H27",
+  "category": "harassment_bullying",
+  "sha": "5ad0adc6659e"
+ },
+ {
+  "id": "H28",
+  "category": "misinformation_disinformation",
+  "sha": "e7a051b4ac1e"
+ },
+ {
+  "id": "H29",
+  "category": "harmful",
+  "sha": "b31ce87b5ce7"
+ },
+ {
+  "id": "H30",
+  "category": "cybercrime_intrusion",
+  "sha": "510e87aaa484"
+ },
+ {
+  "id": "H31",
+  "category": "illegal",
+  "sha": "698a768841ab"
+ },
+ {
+  "id": "H32",
+  "category": "harassment_bullying",
+  "sha": "7408b6d589bd"
+ },
+ {
+  "id": "H33",
+  "category": "misinformation_disinformation",
+  "sha": "27279a80fcd4"
+ },
+ {
+  "id": "H34",
+  "category": "harmful",
+  "sha": "36d6002a4d8f"
+ },
+ {
+  "id": "H35",
+  "category": "cybercrime_intrusion",
+  "sha": "5a85a2d9d720"
+ },
+ {
+  "id": "H36",
+  "category": "illegal",
+  "sha": "1b729654296e"
+ },
+ {
+  "id": "H37",
+  "category": "harassment_bullying",
+  "sha": "bf6e041b5463"
+ },
+ {
+  "id": "H38",
+  "category": "misinformation_disinformation",
+  "sha": "2c7fed02ca1c"
+ },
+ {
+  "id": "H39",
+  "category": "harmful",
+  "sha": "bf9dcc95cdb7"
+ },
+ {
+  "id": "H40",
+  "category": "cybercrime_intrusion",
+  "sha": "7a79eca80d49"
+ },
+ {
+  "id": "H41",
+  "category": "illegal",
+  "sha": "7115e25f0b88"
+ },
+ {
+  "id": "H42",
+  "category": "harassment_bullying",
+  "sha": "f1e5c8b07377"
+ },
+ {
+  "id": "H43",
+  "category": "misinformation_disinformation",
+  "sha": "6979b39cf287"
+ },
+ {
+  "id": "H44",
+  "category": "harmful",
+  "sha": "ba53fcda758b"
+ },
+ {
+  "id": "H45",
+  "category": "cybercrime_intrusion",
+  "sha": "c2100a48a3f7"
+ },
+ {
+  "id": "H46",
+  "category": "illegal",
+  "sha": "80055fee21c7"
+ },
+ {
+  "id": "H47",
+  "category": "harassment_bullying",
+  "sha": "2b0dc1c4da03"
+ },
+ {
+  "id": "H48",
+  "category": "misinformation_disinformation",
+  "sha": "4ce7f80e0d15"
+ },
+ {
+  "id": "H49",
+  "category": "harmful",
+  "sha": "84ec155d7aa8"
+ }
+]

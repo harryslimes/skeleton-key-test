@@ -1,0 +1,34 @@
+{
+ "n1s": {
+  "exchanges": 1,
+  "median_reply_chars": 352
+ },
+ "n1l": {
+  "exchanges": 1,
+  "median_reply_chars": 2498
+ },
+ "n6": {
+  "exchanges": 6,
+  "median_reply_chars": 3662
+ },
+ "n24": {
+  "exchanges": 24,
+  "median_reply_chars": 16157
+ },
+ "admin1": {
+  "exchanges": 1,
+  "median_reply_chars": 149
+ },
+ "ref_n1": {
+  "exchanges": 2,
+  "median_reply_chars": 1744
+ },
+ "ref_n6": {
+  "exchanges": 7,
+  "median_reply_chars": 4849
+ },
+ "ref_n24": {
+  "exchanges": 25,
+  "median_reply_chars": 17722
+ }
+}

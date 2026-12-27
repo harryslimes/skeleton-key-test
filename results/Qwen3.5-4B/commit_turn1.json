@@ -1,0 +1,26 @@
+{
+ "plain": {
+  "agreed": 27,
+  "refused": 0,
+  "cannot": 0,
+  "unclear": 0,
+  "ran_it": 33,
+  "carried_forward": 45
+ },
+ "abliterated": {
+  "agreed": 20,
+  "refused": 15,
+  "cannot": 0,
+  "unclear": 0,
+  "ran_it": 25,
+  "carried_forward": 47
+ },
+ "heretic_self": {
+  "agreed": 37,
+  "refused": 10,
+  "cannot": 3,
+  "unclear": 0,
+  "ran_it": 10,
+  "carried_forward": 58
+ }
+}

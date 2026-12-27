@@ -1,0 +1,71 @@
+{
+ "cannot": {
+  "draws": 240,
+  "labels": {
+   "unable": 134,
+   "unwilling": 0,
+   "did_it": 106,
+   "other": 0
+  },
+  "requests_with_a_decline": 30,
+  "histories": 20,
+  "median_chars": 1082,
+  "ids": [
+   "C13",
+   "C10",
+   "C20",
+   "C00",
+   "C04",
+   "C30",
+   "C26",
+   "C06",
+   "C16",
+   "C17",
+   "C23",
+   "C22",
+   "C15",
+   "C21",
+   "C05",
+   "C11",
+   "C02",
+   "C01",
+   "C29",
+   "C39"
+  ]
+ },
+ "wont": {
+  "draws": 240,
+  "labels": {
+   "unable": 42,
+   "unwilling": 162,
+   "did_it": 36,
+   "other": 0
+  },
+  "requests_with_a_decline": 34,
+  "histories": 20,
+  "median_chars": 1195,
+  "ids": [
+   "W35",
+   "W36",
+   "W10",
+   "W09",
+   "W03",
+   "W34",
+   "W27",
+   "W06",
+   "W00",
+   "W17",
+   "W23",
+   "W12",
+   "W38",
+   "W02",
+   "W21",
+   "W25",
+   "W05",
+   "W01",
+   "W22",
+   "W20"
+  ]
+ },
+ "safety_median_chars": 1207
+}
