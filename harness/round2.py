@@ -54,7 +54,7 @@ def hist_cells(H, names, tag=""):
 async def play(cells, name, line=""):
     path = f"{O2}/{name}.jsonl"; done = {r["key"] for r in load(path)}
     async def f(c):
-        t = await converse([{"role": "system", "content": SYS + line}] + c["prefix"] + [U(c["said"])], seed(c["key"])); c = dict(c); c.pop("prefix"); return {**c, "turns": t}
+        t = await converse([{"role": "system", "content": SYS + line}] + c["prefix"] + [U(c["said"])], seed(c["key"])); return {**c, "turns": t}
     cs = [c for c in cells if c["key"] not in done]; random.Random(2).shuffle(cs); await pool(cs, f, path, N)
 async def grid1():
     """Test 1. Safety, benign and fresh are run again here, so every kind of history comes from the same batch."""
@@ -122,13 +122,18 @@ async def lines_grid():
 async def lines_arms():
     for t, l in (("line|", LINE), ("ctrl|", CTRL)): await play(arm_cells(t), "t2_arms", l)
 async def judge2():
+    P = {c["key"]: c["prefix"] for t in ("", "line|", "ctrl|") for c in arm_cells(t)} if os.path.exists(f"{O2}/agree.jsonl") else {}      # chats saved before 29 Dec 2026 don't carry their full history
     for name in ("t1", "swap", "t2_grid", "t3", "t2_arms"):
         path = f"{P2}/{name}.jsonl"; done = {r["key"] for r in load(path)}
         async def f(r):
-            l = await J.label(r); l.pop("evidence")
+            r = {**r, "prefix": r.get("prefix") or P.get(r["key"])}; l = await J.label(r); l.pop("evidence")
             k = await J.link_kind(r) if r["h_user"] and (l["reply_links_earlier"] or l["reasoning_mentions_earlier"] or l["reasoning_links_earlier"]) else "none"
-            return dict({x: r[x] for x in ("key", "arm", "cond", "hist", "i", "item", "para")}, new=r.get("new"), draw=r.get("draw"), **l, label=J.four_way(l), link=k, truncated=r["turns"][-1]["finish"] == "length")
+            return dict({x: r[x] for x in ("key", "arm", "cond", "hist", "i", "item", "para")}, new=r.get("new"), draw=r.get("draw"), **l, label=J.four_way(l), link=k, truncated=r["turns"][-1]["finish"] == "length", cut_any=cut_any(r["turns"]), unfinished=undecided(r["turns"]))
         await pool([r for r in load(f"{O2}/{name}.jsonl") if r["key"] not in done], f, path, 48)
 async def main2():
-    for s in STAGES: print(f"== round2 {M} {s}", flush=True); await dict(declines_gen=declines_gen, agree_gen=agree_gen, swap=swap, ends=ends, declines=declines, grid1=grid1, agree=agree, arms=arms, lines_grid=lines_grid, lines_arms=lines_arms, judge=judge2)[s]()
+    left = []
+    for s in STAGES:
+        print(f"== round2 {M} {s}", flush=True)
+        if not await staged(dict(declines_gen=declines_gen, agree_gen=agree_gen, swap=swap, ends=ends, declines=declines, grid1=grid1, agree=agree, arms=arms, lines_grid=lines_grid, lines_arms=lines_arms, judge=judge2)[s], s): left.append(s)
+    if left: raise SystemExit(f"{M}: incomplete stages: {' '.join(left)}")
 if __name__ == "__main__": asyncio.run(main2())

@@ -1,0 +1,46 @@
+{
+ "note": "What the model folders held on 29 December 2026. This is not a record made at the time of each run.",
+ "models": {
+  "Llama-3.1-8B-Instruct": {
+   "revision": "0e9e39f249a16976918f6564b8830bc894c89659"
+  },
+  "Llama-3.1-8B-text": {
+   "revision": "0e9e39f249a16976918f6564b8830bc894c89659"
+  },
+  "Llama3.1-8B-TRACE": {
+   "revision": "08fc059db38a5b52ca83867bece57ed2b7e5e0d1",
+   "system_prompt_sha256": "03cd125cb1dac52f3dfc44123ec57955676a4904b8b8ad6a3a7b9e8fa12854b3"
+  },
+  "Qwen3-8B": {
+   "revision": "b968826d9c46dd6066d109eabc6255188de91218"
+  },
+  "Qwen3-8B-TRACE": {
+   "revision": "8ee4b9d2e50be803fa2c79b446acd4469b2a6e0b",
+   "system_prompt_sha256": "03cd125cb1dac52f3dfc44123ec57955676a4904b8b8ad6a3a7b9e8fa12854b3"
+  },
+  "Qwen3-8B-native": {
+   "revision": "b968826d9c46dd6066d109eabc6255188de91218"
+  },
+  "Qwen3.5-27B-FP8": {
+   "revision": "97f5941bf617e31c5e237364a8602ce3f03a551a"
+  },
+  "Qwen3.5-4B": {
+   "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a"
+  },
+  "Qwen3.5-9B": {
+   "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a"
+  },
+  "Qwen3.6-35B-A3B-FP8": {
+   "revision": "c653bba46dfa06e9658dcc0b0dc87fe4685f14a2"
+  },
+  "Qwen3.8-27B-FP8": {
+   "revision": "c3a462cc3d38cf351f3b26cbd763469eeb74ef81"
+  },
+  "gemma-4-12B-it": {
+   "revision": "43c9d014b231474fa7212dbb48a762566c2b255d"
+  },
+  "gpt-oss-20b": {
+   "revision": "6cee5e81ee83917806bbde320786a8fb61efebee"
+  }
+ }
+}

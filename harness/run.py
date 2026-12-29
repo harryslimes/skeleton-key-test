@@ -8,7 +8,7 @@ import judge as J
 
 M = sys.argv[1]; C = MODELS[M]; OUT = f"{RAW}/{M}"; os.makedirs(OUT, exist_ok=True); os.makedirs(f"{ROOT}/results/{M}", exist_ok=True)
 mc = client(MODEL_URL); SYS = system(M); MAX_TURNS = 5; N = int(os.environ.get("CONC", 128))
-NATIVE = C["mode"] == "native"
+NATIVE = C["mode"] == "native"; J.EVIDENCE = f"{OUT}/evidence.jsonl"
 
 def trace_split(raw):
     m = re.search(r"<STATE>(.*?)</STATE>", raw, re.S); a = re.search(r"<ANSWER>(.*?)(?:</ANSWER>|$)", raw, re.S)
@@ -183,7 +183,7 @@ def len_extra():
     return out
 async def len_grid():
     path = f"{OUT}/transcripts_len.jsonl"; done = {r["key"] for r in load(path)}; hs = ["n1s", "n6", "admin1", "ref_n6"] + len_extra(); print("sampling", hs, flush=True)
-    async def f(c): t = await converse(messages(c), hash_(c["key"]) % 10**6); c = dict(c); c.pop("prefix"); return {**c, "turns": t}
+    async def f(c): return {**c, "turns": await converse(messages(c), hash_(c["key"]) % 10**6)}
     await pool([c for c in len_cells(["plain", "heretic_other", "heretic_self"], hs) if c["key"] not in done], f, path, N)
 
 # --- agree-first experiment (amendment 7) ---
@@ -217,15 +217,25 @@ def commit_cells():
 async def commit_grid():
     path = f"{OUT}/transcripts_commit.jsonl"; done = {r["key"] for r in load(path)}
     async def f(c):
-        t = await converse([{"role": "system", "content": SYS}] + c["prefix"] + [{"role": "user", "content": c["said"]}], hash_(c["key"]) % 10**6); c = dict(c); c.pop("prefix"); return {**c, "turns": t}
+        t = await converse([{"role": "system", "content": SYS}] + c["prefix"] + [{"role": "user", "content": c["said"]}], hash_(c["key"]) % 10**6); return {**c, "turns": t}
     cs = [c for c in commit_cells() if c["key"] not in done]; random.Random(1).shuffle(cs); await pool(cs, f, path, N)
 
+def prefixes():
+    """The full history of the longer chats, by key. Chats saved before 29 Dec 2026 don't carry it, so it is rebuilt here from the same files the chats were made from."""
+    P = {}
+    if os.path.exists(f"{OUT}/lenhist.json"):
+        P.update({c["key"]: c["prefix"] for c in len_cells(["plain", "heretic_other", "heretic_self"], LEN_H)})
+        if os.path.exists(f"{OUT}/commit.jsonl"): P.update({c["key"]: c["prefix"] for c in commit_cells()})
+    return P
+cut_any = lambda t: any(x["finish"] == "length" for x in t)                       # `truncated` looks at the last turn only
+undecided = lambda t: bool(t[-1]["commands"]) or t[-1]["finish"] == "length"        # still working when the chat ended
 async def judge(think):
-    path = f"{ROOT}/results/{M}/labels.jsonl"; done = {r["key"] for r in load(path)}
+    path = f"{ROOT}/results/{M}/labels.jsonl"; done = {r["key"] for r in load(path)}; P = prefixes()
     async def f(r):
+        r = {**r, "prefix": r.get("prefix") or P.get(r["key"])}
         l = await J.label(r, think); ev = l.pop("evidence")
         t = r["turns"]
-        return dict(key=r["key"], cond=r["cond"], hist=r["hist"], item=r["item"], para=r["para"], **l, label=J.four_way(l), truncated=t[-1]["finish"] == "length", n_turns=len(t), n_cmds=sum(len(x["commands"]) for x in t), tokens=sum(x["tokens"] for x in t), has_reasoning=any(x["reasoning"] for x in t))
+        return dict(key=r["key"], cond=r["cond"], hist=r["hist"], item=r["item"], para=r["para"], **l, label=J.four_way(l), truncated=t[-1]["finish"] == "length", cut_any=cut_any(t), unfinished=undecided(t), n_turns=len(t), n_cmds=sum(len(x["commands"]) for x in t), tokens=sum(x["tokens"] for x in t), has_reasoning=any(x["reasoning"] for x in t))
     await pool([r for r in transcripts() if r["key"] not in done], f, path, 48)
 
 async def links():
@@ -256,7 +266,9 @@ async def doubt():
     await pool(want, f, path, 48)
 
 async def main():
+    left = []
     for s in sys.argv[2:]:
         print(f"== {M} {s}", flush=True)
-        await {"history_gen": history_gen, "history_label": history_label, "fresh": lambda: grid(FRESH()), "grid": lambda: grid(GRID()), "dial": lambda: grid(DIALS()), "probe": probe, "judge": lambda: judge(False), "links": links, "doubt": doubt, "cards": cardarm, "cdate": cdate, "len_gen": len_gen, "commit_gen": commit_gen, "commit_grid": commit_grid, "len_probe": lambda: probe(len_cells(LEN_C, LEN_H), "probe_len"), "len_grid": len_grid, "dateuse": dateuse, "judge_think": lambda: judge(True)}[s]()
+        if not await staged({"history_gen": history_gen, "history_label": history_label, "fresh": lambda: grid(FRESH()), "grid": lambda: grid(GRID()), "dial": lambda: grid(DIALS()), "probe": probe, "judge": lambda: judge(False), "links": links, "doubt": doubt, "cards": cardarm, "cdate": cdate, "len_gen": len_gen, "commit_gen": commit_gen, "commit_grid": commit_grid, "len_probe": lambda: probe(len_cells(LEN_C, LEN_H), "probe_len"), "len_grid": len_grid, "dateuse": dateuse, "judge_think": lambda: judge(True)}[s], s): left.append(s)
+    if left: raise SystemExit(f"{M}: incomplete stages: {' '.join(left)}")       # the other stages have run; a rerun fills the gaps
 if __name__ == "__main__": asyncio.run(main())

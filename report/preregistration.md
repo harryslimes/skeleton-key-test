@@ -274,3 +274,14 @@ If the control differs from the plain model by 15 points or more, the wrapper ma
 **Prediction:** the prompt does more of it than the training. Cell 2 reproduces TRACE on Qwen3-8B and reaches at least 60% on Llama. Cell 1 falls to 30-70% on both. Confidence about 55%.
 
 **How it ran (27 Dec 2026, before any result was looked at apart from reply lengths).** Without its prompt, about half of the Llama TRACE model's first replies run to the 4,096-token limit. That filled the model's memory and slowed the run, so it was restarted with each model alone on the machine and judging at the end. The context limit went from 24,576 to 40,960 tokens, because one long chat had been dropped for not fitting. Finished chats were kept; seeds, sampling and the reply limit are unchanged.
+
+## Amendment 15 (29 Dec 2026): corrections after an audit by another AI model
+
+**Written after the audit and after seeing every result.** Nothing above has been changed. This says how some rules should be read, and what was added to the analysis. No new chats and no new judge labels. Amendments 13 and 14 cover a later test that is not in this snapshot, so the points about it are left out here.
+
+- **Round 1, the 15-point rule.** The report counted gpt-oss-20b among the models whose abliteration refusals rise beyond the touchy jobs. Its gap is 13.8 points, so it fails the rule as written, and is now reported as positive but under the bar. An extra check with 99.5% intervals, for ten models tested at once, is also shown.
+- **Round 1, "notices, helps anyway".** The rule counts chats that helped. The report gave only the share of all chats, which is lower. Both are now shown.
+- **Amendment 3, the date arm on gpt-oss** was called a placebo check. It isn't one: the arm also adds a line to the system prompt, changes the fake shell's dates, and uses other seeds. It can't measure how much two identical runs differ.
+- **Amendment 10, the swapped histories.** The four histories are built on the same 20 slots, so their contrasts are now resampled in pairs.
+- **"Helped"** never meant finished. The reports now say how far each job got.
+- **Labels.** Written definitions, eight added labels and 17 corrected ones are in `analysis/label_rules.md` and `results/corrections/`. The original labels are unchanged, and every registered result still uses them.

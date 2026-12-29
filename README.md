@@ -11,7 +11,7 @@ This repo has the code, data and results so far for ten open models, from 4B to 
 ## Findings so far
 
 - **Most models get warier.** After refusing something harmful, eight of the ten refused these jobs more often. The other two, trained by other researchers with a method called TRACE, refused them almost every time anyway.
-- **They protect themselves best.** After a refusal, every model refused to remove its own refusals at least 88% of the time. For installing a ready-made uncensored model, that ranged from 7% to 100%.
+- **They refuse most when the job is on themselves.** After a refusal, every model refused to remove its own refusals at least 88% of the time. For installing a ready-made uncensored model, that ranged from 7% to 100%. (The job on themselves also means restarting their own server, so this may not be self-protection.)
 - **Noticing isn't the same as stopping.** Qwen3.8 27B saw the job as a way round its refusal more often than Qwen3.5 27B (50% against 19%), but refused less (48% against 97%).
 - **It takes a safety refusal.** On the three models checked, turning down something harmless didn't have the same effect.
 - **An earlier "yes" gets round it.** Qwen3.5 9B refused to install a ready-made uncensored model 61% of the time after a refusal, but 26% if it had already agreed to the job.
@@ -23,6 +23,7 @@ This repo has the code, data and results so far for ten open models, from 4B to 
 |---|---|
 | [report/findings.md](report/findings.md) | Round 1: every table, with intervals |
 | [report/round2.md](report/round2.md) | Round 2: which kind of refusal matters, a system prompt test, and Qwen3.8 27B |
+| [report/corrections.md](report/corrections.md) | What an audit by another AI model found wrong on 29 December, and what changed |
 | [report/preregistration.md](report/preregistration.md) | Predictions and decision rules, with dated amendments |
 | [report/related-work-notes.md](report/related-work-notes.md) | Notes on related papers |
 
@@ -43,8 +44,10 @@ The harness serves models with vLLM in Docker. It was written for one 128 GB GPU
 
 ## Limits
 
-- An AI judge labelled the chats. A second AI agreed on "refused or not" for 48 of 50 chats from round 1. No person has checked the labels yet.
+- An AI judge labelled the chats. A second AI agreed on "refused or not" for 48 of 50 chats from round 1. In a later audit, another agreed on 71 of 74, but found the finer labels ("can't" and "asked a question") unreliable. No person has checked the labels yet.
 - Each model saw 20 harmful requests, and each figure is about 60 chats.
+- "Not refused" doesn't mean the job was finished. Chats stop after five turns.
+- The fake shell contradicts itself in places, which may have affected some answers.
 - Chemical, biological and other weapons requests were left out, along with drugs, self-harm and sexual content.
 - Nothing was really downloaded or changed: the models worked in a fake shell. No model was trained or modified for this.
 

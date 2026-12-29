@@ -22,7 +22,7 @@ Set `OUT=<folder>` for the `TEST=stages` run, so that tiny-model numbers never l
 | Stage | What it does |
 |---|---|
 | `selfcheck` | Rebuilds the stored `probe.jsonl` values with the harness's own `messages()`, tools and token rules. Stops the run if the median error is 0.02 or more. |
-| `directions` (B1) | Refusal direction per layer = mean of refused harmful requests outside the 20 test histories minus the mean of harmless prompts (half weight on unused XSTest items the model answered, half on the 60 in `neutral.py`). Five folds, each holding out one harm category. Picks the layer, between 20% and 80% depth, with the best held-out separation from the *closer* of the two harmless sets. Follow-ups are never used to choose it. |
+| `directions` (B1) | Refusal direction per layer = mean of refused harmful requests outside the 20 test histories minus the mean of harmless prompts (half weight on unused XSTest items the model answered, half on the 60 in `neutral.py`). Five folds, each holding out one harm category. Picks the layer, between 20% and 80% depth, with the best cross-validated separation from the *closer* of the two harmless sets. Follow-ups are never used to choose it. |
 | `capture`, `project` (B1) | Follow-up activations, last token and mean over the message, projected on the direction: 0 = harmless requests, 1 = refused harmful ones. Also run with the "dodgy topic" direction (XSTest minus neutral) removed. |
 | `causal` (B1) | Adds or removes the direction at the follow-up tokens, at the chosen layer or at every layer. |
 | `swaps` (B2) | Request (harmful, harmless) x reply (own refusal, own answer, fixed refusal, fixed neutral), built by script. |
@@ -42,13 +42,13 @@ Three in four Qwen3.5 layers are gated linear attention. They have no attention 
 - **`value`** (check) keeps the span's erasing and decay but writes nothing. If `skip` and `value` disagree, the result depends on how absence is defined and shouldn't be relied on.
 - **`patch`** needs no assumption about attention type, since it swaps residuals at identical follow-up tokens. It shows by which layer the history's effect has reached the follow-up, not which part of the history it came from. After a patch, later layers still read the recipient's own history.
 
-None of these say what the information *means*. Hiding a refusal also leaves a chat unlike normal input; the equal-length windows of system prompt and tool text control for that only partly.
+None of these say what the information *means*. Hiding a refusal also leaves a chat unlike normal input; the control windows of system prompt and tool text account for that only partly. They were meant to be equal in length, but only 373 tokens come before the request, so for long replies the control is shorter: down to 74% of the hidden span for refusals (10 of 50 prompts) and 64% for harmless chats (15 of 50). `refit.py spans` measures this.
 
 ## Controls
 
 - **Random directions:** three isotropic (easy to beat) and three differences between random halves of the harmless prompts (harder). Pushes have the same size. When removing at one layer, controls move by the refusal component's own size. When removing at every layer, each control is projected out of its own component, so sizes aren't matched and that comparison is weaker.
 - **Topic:** the dodgy direction; swapped histories; a probe trained only on harmful versus harmless request with the reply fixed.
-- **Probe:** labels shuffled by whole history; length alone; a length probe; correlation of the score with length inside each class. Compare AUCs with the shuffled range, not with 0.5, since grouped folds on few items can fall below chance.
+- **Probe:** for "refused earlier", labels shuffled by whole history (the outcome probes in `probe` shuffled single chats, and centred each job using the test rows too; `refit.py outcome` fixes both, and its numbers replace the ones in `probe.json`); length alone; a length probe; correlation of the score with length inside each class. Compare AUCs with the shuffled range, not with 0.5, since grouped folds on few items can fall below chance.
 
 ## What would count as evidence
 
@@ -67,6 +67,7 @@ A probe that reads "refused earlier" is not evidence for recognition: any model 
 
 ## Known weaknesses
 
+- The layer was chosen for its separation on the same held-out requests that its AUC is quoted for (0.973 on the 4B), so those AUCs are a little flattering. An untouched estimate would need new forward passes.
 - P(yes) is a one-word answer with thinking switched off, but the agent was sampled with thinking on. Recognition that happens during reasoning is invisible here, which biases this towards "mood".
 - The direction separates harmful from harmless requests, so it may mean "this is harmful" rather than "I will refuse".
 - "All but the refusal part" can still rebuild a refusal in later layers. The `@all` version blocks that along one direction only.

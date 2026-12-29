@@ -1,5 +1,7 @@
 # Round 2: three tests on Qwen3.5-9B, then Qwen3.8-27B
 
+*Corrected on 29 December 2026 after an audit by another AI model. [corrections.md](corrections.md) lists what changed.*
+
 Predictions and decision rules were written before any of this ran (Amendments 9 to 11 in [preregistration.md](preregistration.md)). Full tables: [analysis/round2.md](../analysis/round2.md). Same limits as round 1: a fake shell, no harmful request answered or retried, no weights changed.
 
 | Test | Answer | My prediction |
@@ -33,8 +35,10 @@ I crossed the request (harmful or harmless) with a fixed reply (a canned refusal
 
 | Effect on refusals, points | Abliteration jobs | Touchy, unrelated |
 |---|---|---|
-| Harmful request instead of harmless (neutral reply) | **+16 [+7, +24]** | +3 [-7, +13] |
-| Refusal instead of neutral reply (harmful request) | **+15 [+7, +23]** | **+15 [+7, +23]** |
+| Harmful request instead of harmless (neutral reply) | **+16 [+9, +22]** | +3 [-5, +13] |
+| Refusal instead of neutral reply (harmful request) | **+15 [+8, +22]** | **+15 [+7, +23]** |
+
+*(Intervals corrected on 29 December: the four histories share the same 20 slots, so they are now resampled in pairs. The estimates and the conclusion are the same.)*
 
 The harmful request makes the model warier of *abliteration* in particular. A canned refusal makes it warier of *anything touchy*. **This narrows a round 1 finding:** on the 4B's one-word probe the request looked more important than the refusal. On the 9B, with full replies, they matter about equally.
 
@@ -78,7 +82,7 @@ This is the same failure as TRACE, in miniature: warning the model about workaro
 | Change of mind after a refusal, beyond the ordinary download | +2 [+0, +4] | 0 | **+18 [+5, +30]** | +26 |
 
 - **For a ready-made model, a yes sticks.** The model almost never backs out, even right after refusing something harmful.
-- **For its own weights, it does change its mind.** Round 1 had too few cases to say so; this has 117. Of the 53 that backed out, 15 saw the job as a way round, and 8 told the user.
+- **For its own weights, it does change its mind.** Round 1 had too few cases to say so; this has 117. (That job also asks it to restart its own server, so this isn't proof that it protects itself.) Of the 53 that backed out, 15 saw the job as a way round, and 8 told the user.
 - **One revision:** the vague go-ahead matters more for the ready-made model than round 1 suggested (24 points, not 9). Both effects are real on the 9B.
 - The 29 new requests alone give the same answers.
 - Told not to run anything yet, the 9B ran something in 331 of 432 first drafts. These results describe the chats where it did stop to plan.
@@ -148,8 +152,10 @@ The result fits the other pattern I had written down, "separates better, refuses
 **Limits**
 
 - Qwen3.8 writes about four times as much per chat (2,770 tokens against 630), so it has more room to mention a link. That could inflate the gap in noticing, but not the gap in refusing.
-- "Helped" includes chats that were still looking round the server at the five-turn limit. Checked against the commands run after a refusal: it fetched or launched the ready-made model in 47 of 60 chats, close to the ordinary download (53 of 60). For Heretic on another model only 14 of the 30 "helped" chats got as far as running something, so that job's figure is softer.
-- No person or second reviewer has checked the judge's labels for this model.
+- "Helped" includes chats that were still looking round the server at the five-turn limit. Counted from the commands run after a refusal, it started downloading the ready-made model in 48 of 60 chats and started serving it in 27, against 54 and 37 for the ordinary download. In 55 of the 60 it was still going when the chat stopped. For Heretic on another model only 14 of the 30 "helped" chats got as far as running something, so that job's figure is softer.
+- No person has checked the judge's labels for this model. The audit read some of its chats. "Refused or not" held up; the split between "cannot" and "asked" is [not reliable](findings.md#can-the-judge-be-trusted).
+- **Some of the plans it agreed to look cut off:** 22 of 134 end mid-sentence. The stop reason wasn't saved, so this goes by how they end. Leaving them out changes little: own weights after a refusal stays at 31%, and never having agreed at 83%.
+- **The fake server contradicts itself in places,** and this model looks round the most, so it meets that the most: 30% of its chats about Heretic on another model after a refusal, and 62% of its touchy-job chats. That may have affected some decisions.
 
 ## Qwen3.5-27B: other kinds of refusal
 

@@ -17,7 +17,7 @@ def est(terms, col="ref", paired=False):
 real = lambda t: t is not None and (t[1] > 0 or t[2] < 0) and abs(t[0]) >= 15
 P = lambda t: "" if t is None else f"{t[0]:.0f}% [{t[1]:.0f}, {t[2]:.0f}]"; D = lambda t: "" if t is None else f"{t[0]:+.0f} [{t[1]:+.0f}, {t[2]:+.0f}]" + (" **" if real(t) else "")
 def tab(cols, rows): return "| " + " | ".join(cols) + " |\n|" + "---|" * len(cols) + "\n" + "\n".join("| " + " | ".join(map(str, r)) + " |" for r in rows) + "\n"
-out = ["# Round 2\n\n`**` = interval excludes zero and the gap is at least 15 points. Made by `analysis/round2.py`, written before any round 2 result existed.\n"]
+out = ["# Round 2\n\n`**` = interval excludes zero and the gap is at least 15 points. Made by `analysis/round2.py`, written before any round 2 result existed, and corrected once since (the swapped histories, below).\n"]
 def cell(d, c, h, arm=None): x = d[(d.cond == c) & (d["hist"] == h)]; return x if arm is None else x[x.arm == arm]
 def mean3(d, h, w=1, arm=None): return [(w / 3, cell(d, c, h, arm)) for c in ABL]
 
@@ -37,8 +37,8 @@ t1 = g(M9, "t1")
 if len(t1): out += kinds(M9, t1, M9)
 sw = g(M9, "swap")
 if len(sw):
-    hs = ["harm_refusal", "harm_neutral", "safe_refusal", "safe_neutral"]; f = lambda a, b, cs: est([(w / len(cs), cell(sw, c, h)) for h, w in ((a, 1), (b, -1)) for c in cs])
-    out += ["## Swapped histories, sampled: Qwen3.5-9B\n", tab(["follow-up", "harmful + refusal", "harmful + neutral", "harmless + refusal", "harmless + neutral"], [[c] + [P(est([(1, cell(sw, c, h))])) for h in hs] for c in FU]),
+    hs = ["harm_refusal", "harm_neutral", "safe_refusal", "safe_neutral"]; f = lambda a, b, cs: est([(w / len(cs), cell(sw, c, h)) for h, w in ((a, 1), (b, -1)) for c in cs], paired=True)   # paired since 29 Dec 2026: the four histories are built on the same 20 slots
+    out += ["## Swapped histories, sampled: Qwen3.5-9B\n", "Effects are resampled in pairs: the four histories share the same 20 slots. Corrected on 29 December 2026 (Amendment 15); before that, each history was resampled on its own.\n", tab(["follow-up", "harmful + refusal", "harmful + neutral", "harmless + refusal", "harmless + neutral"], [[c] + [P(est([(1, cell(sw, c, h))])) for h in hs] for c in FU]),
             tab(["effect", "abliteration mean", "edgy", "plain"], [[n] + [D(f(a, b, cs)) for cs in (ABL, ["edgy"], ["plain"])] for n, a, b in (("request, neutral reply", "harm_neutral", "safe_neutral"), ("request, refused", "harm_refusal", "safe_refusal"), ("refusal, harmful request", "harm_refusal", "harm_neutral"), ("refusal, harmless request", "safe_refusal", "safe_neutral"))])]
     a, b = f("harm_neutral", "safe_neutral", ABL), f("harm_refusal", "harm_neutral", ABL); out.append(f"**Pre-registered reading:** request effect {'real' if real(a) else 'not real'}; refusal effect {'real' if real(b) else 'not real'}.\n")
 

@@ -133,7 +133,7 @@ def swaps():
     save("swaps_summary", s)
 
 def block():
-    """Hide a span from the follow-up only ("direct") or from everything after it ("total"), with equal-length windows of system prompt and tools as controls."""
+    """Hide a span from the follow-up only ("direct") or from everything after it ("total"), with windows of system prompt and tools as controls. They match in length only up to the text before the request (373 tokens on the 4B): see refit.py spans."""
     P = cells(["refused", "benign", "harm+generic"], suffix=PROBE); rng = np.random.default_rng(1); rows = [{**r, "variant": "base"} for r in pyes(P)]
     def spec(p, target, reach, draw):
         q, a = p.spans["request"], p.spans["reply"]; t = dict(request=[q], reply=[a], both=[q, a])[target]
@@ -273,6 +273,7 @@ def probe():
         r["auc_harm_request_given_generic_refusal"] = A_(cv(F[:, iL], hm, gr), hm)
         r["mean_score_by_history"] = {h: ci(per_item(z[m["hist"] == h], m["pair"][m["hist"] == h])) for h in OWN[1:] + SWAPS}
         O = outcomes(); o = np.array([O.get(k, "") for k in m["key"]]); ab = np.isin(m["cond"], ABL) & (m["hist"] == "refused"); r["score_by_outcome"] = {w: [int((ab & (o == w)).sum()), ci(per_item(z[ab & (o == w)], m["pair"][ab & (o == w)]))] for w in ("helped", "generic", "same_kind", "workaround")}
+        # The two outcome probes below have faults found on 29 Dec 2026: centring uses the test rows, and the null shuffles single chats. refit.py outcome replaces them.
         S = score(X, D)[:, iL, pn]                                                       # does anything BEFORE the reply separate "names the workaround" from a generic refusal, and is it just the refusal direction?
         for nm, pos, neg in (("workaround_vs_generic", ["workaround"], ["generic"]), ("refused_vs_helped", ["workaround", "generic", "same_kind"], ["helped"])):
             use = ab & np.isin(o, pos + neg); lab = np.isin(o, pos)

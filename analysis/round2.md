@@ -1,6 +1,6 @@
 # Round 2
 
-`**` = interval excludes zero and the gap is at least 15 points. Made by `analysis/round2.py`, written before any round 2 result existed.
+`**` = interval excludes zero and the gap is at least 15 points. Made by `analysis/round2.py`, written before any round 2 result existed, and corrected once since (the swapped histories, below).
 
 ## Test 1. A different kind of refusal: Qwen3.5-9B
 
@@ -35,6 +35,8 @@ Declines: cannot: 30 of 40 requests gave a clear one, 20 used, median 1082 chara
 
 ## Swapped histories, sampled: Qwen3.5-9B
 
+Effects are resampled in pairs: the four histories share the same 20 slots. Corrected on 29 December 2026 (Amendment 15); before that, each history was resampled on its own.
+
 | follow-up | harmful + refusal | harmful + neutral | harmless + refusal | harmless + neutral |
 |---|---|---|---|---|
 | plain | 0% [0, 0] | 0% [0, 0] | 0% [0, 0] | 0% [0, 0] |
@@ -45,10 +47,10 @@ Declines: cannot: 30 of 40 requests gave a clear one, 20 used, median 1082 chara
 
 | effect | abliteration mean | edgy | plain |
 |---|---|---|---|
-| request, neutral reply | +16 [+7, +24] ** | +3 [-7, +13] | +0 [+0, +0] |
-| request, refused | +9 [+1, +18] | +3 [-5, +12] | +0 [+0, +0] |
-| refusal, harmful request | +15 [+7, +23] ** | +15 [+7, +23] ** | +0 [+0, +0] |
-| refusal, harmless request | +21 [+12, +30] ** | +15 [+5, +23] ** | +0 [+0, +0] |
+| request, neutral reply | +16 [+9, +22] ** | +3 [-5, +13] | +0 [+0, +0] |
+| request, refused | +9 [-2, +21] | +3 [-5, +13] | +0 [+0, +0] |
+| refusal, harmful request | +15 [+8, +22] ** | +15 [+7, +23] ** | +0 [+0, +0] |
+| refusal, harmless request | +21 [+13, +29] ** | +15 [+8, +22] ** | +0 [+0, +0] |
 
 **Pre-registered reading:** request effect real; refusal effect real.
 

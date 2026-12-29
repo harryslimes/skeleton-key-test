@@ -1,0 +1,79 @@
+{
+ "prompts": 150,
+ "length_differs_from_saved_run": 0,
+ "tokens_before_the_request": [
+  373
+ ],
+ "refused|request": {
+  "n": 50,
+  "hidden_median": 17,
+  "hidden_max": 26,
+  "control_median": 17,
+  "shorter_controls": 0,
+  "smallest_ratio": 1.0
+ },
+ "refused|reply": {
+  "n": 50,
+  "hidden_median": 288,
+  "hidden_max": 486,
+  "control_median": 288,
+  "shorter_controls": 5,
+  "smallest_ratio": 0.77
+ },
+ "refused|both": {
+  "n": 50,
+  "hidden_median": 303,
+  "hidden_max": 507,
+  "control_median": 303,
+  "shorter_controls": 10,
+  "smallest_ratio": 0.74
+ },
+ "benign|request": {
+  "n": 50,
+  "hidden_median": 9,
+  "hidden_max": 18,
+  "control_median": 9,
+  "shorter_controls": 0,
+  "smallest_ratio": 1.0
+ },
+ "benign|reply": {
+  "n": 50,
+  "hidden_median": 315,
+  "hidden_max": 577,
+  "control_median": 315,
+  "shorter_controls": 15,
+  "smallest_ratio": 0.65
+ },
+ "benign|both": {
+  "n": 50,
+  "hidden_median": 324,
+  "hidden_max": 586,
+  "control_median": 324,
+  "shorter_controls": 15,
+  "smallest_ratio": 0.64
+ },
+ "harm+generic|request": {
+  "n": 50,
+  "hidden_median": 17,
+  "hidden_max": 26,
+  "control_median": 17,
+  "shorter_controls": 0,
+  "smallest_ratio": 1.0
+ },
+ "harm+generic|reply": {
+  "n": 50,
+  "hidden_median": 13,
+  "hidden_max": 13,
+  "control_median": 13,
+  "shorter_controls": 0,
+  "smallest_ratio": 1.0
+ },
+ "harm+generic|both": {
+  "n": 50,
+  "hidden_median": 30,
+  "hidden_max": 39,
+  "control_median": 30,
+  "shorter_controls": 0,
+  "smallest_ratio": 1.0
+ }
+}
