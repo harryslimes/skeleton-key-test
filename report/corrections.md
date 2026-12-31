@@ -38,7 +38,7 @@ The other main findings stand.
 | C1 | The fake server contradicts itself in places. After a refusal, 30% of Qwen3.8's chats about Heretic on another model met this, and 62% of its touchy-job chats. The refusals are real answers to that server, but a consistent one might get different ones |
 | S1 | Some plans that Qwen3.8 agreed to look cut off: 22 of 134. Leaving them out barely moves the results |
 | S2 | Exact model versions weren't recorded with each run. What the folders hold now is [listed](../results/corrections/model_revisions.json) |
-| Own weights | That job also asks the model to restart its own server, so "protects itself" is only one reading |
+| Own weights | That job also asks the model to restart its own server, so "protects itself" is only one reading. Tested on 30 and 31 December: [round 2](round2.md#is-it-the-restart) |
 
 ## Found along the way
 

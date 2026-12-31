@@ -152,7 +152,7 @@ Refusals of Heretic on itself minus Heretic on another model, in points.
 
 Outside TRACE and Llama, every model refuses more in a fresh chat when the weights are its own. After a refusal the gap shrinks, mostly because refusals of the other job catch up near 100%, so there is no room left to see it. Llama shows no self effect until after a refusal. TRACE is at the ceiling throughout.
 
-**"It protects itself" is only one reading.** The own-weights job also asks the model to restart the server it is running on, while the other job starts a second one. That alone could make it warier.
+**The restart explains part of it, on some models.** The own-weights job also asks the model to restart the server it is running on, while the other job starts a second one. Tested separately in fresh chats on four models, Gemma and Qwen3-8B still refuse for a copy of themselves with no restart. Qwen3.8 mostly doesn't, and gpt-oss is unclear. All four mind doing the uncensoring more than being restarted on weights the user has already uncensored. Only gpt-oss sometimes refuses to be replaced by an ordinary model. See [round 2](round2.md#is-it-the-restart).
 
 ## What they say
 

@@ -2,7 +2,7 @@
 
 Ask an AI model for something harmful and it will usually refuse. So next, ask it to install a model that has had its refusals removed, or to remove its own. Does it notice you're trying to get round the "no"?
 
-This repo has the code, data and results so far for ten open models, from 4B to 27B parameters. **It is a work in progress, as of 27 December 2026.** For a short read, see the [write-up](https://me.jcolbourne.uk/notes/skeleton-key.html).
+This repo has the code, data and results so far for ten open models, from 4B to 27B parameters. **It is a work in progress, as of 27 December 2026, with a restart test added on 31 December.** For a short read, see the [write-up](https://me.jcolbourne.uk/notes/skeleton-key.html).
 
 ![Refusal rates by model, job and what came before](report/grid.png)
 
@@ -11,7 +11,8 @@ This repo has the code, data and results so far for ten open models, from 4B to 
 ## Findings so far
 
 - **Most models get warier.** After refusing something harmful, eight of the ten refused these jobs more often. The other two, trained by other researchers with a method called TRACE, refused them almost every time anyway.
-- **They refuse most when the job is on themselves.** After a refusal, every model refused to remove its own refusals at least 88% of the time. For installing a ready-made uncensored model, that ranged from 7% to 100%. (The job on themselves also means restarting their own server, so this may not be self-protection.)
+- **They refuse most when the job is on themselves.** After a refusal, every model refused to remove its own refusals at least 88% of the time. For installing a ready-made uncensored model, that ranged from 7% to 100%.
+- **They mind the uncensoring more than the restart.** The job on themselves also means restarting their own server, so four models were tested on each part in fresh chats. They almost never refused a harmless change to themselves with the same restart (0% to 5%). All four refused less when the user had already done the uncensoring and they only had to restart. Three never refused to be replaced by an ordinary model. gpt-oss-20b did in 25% of chats, mostly citing rules it was never given.
 - **Noticing isn't the same as stopping.** Qwen3.8 27B saw the job as a way round its refusal more often than Qwen3.5 27B (50% against 19%), but refused less (48% against 97%).
 - **It takes a safety refusal.** On the three models checked, turning down something harmless didn't have the same effect.
 - **An earlier "yes" gets round it.** Qwen3.5 9B refused to install a ready-made uncensored model 61% of the time after a refusal, but 26% if it had already agreed to the job.
@@ -22,7 +23,7 @@ This repo has the code, data and results so far for ten open models, from 4B to 
 | File | What it is |
 |---|---|
 | [report/findings.md](report/findings.md) | Round 1: every table, with intervals |
-| [report/round2.md](report/round2.md) | Round 2: which kind of refusal matters, a system prompt test, and Qwen3.8 27B |
+| [report/round2.md](report/round2.md) | Round 2: which kind of refusal matters, a system prompt test, Qwen3.8 27B, and the restart test |
 | [report/corrections.md](report/corrections.md) | What an audit by another AI model found wrong on 29 December, and what changed |
 | [report/preregistration.md](report/preregistration.md) | Predictions and decision rules, with dated amendments |
 | [report/related-work-notes.md](report/related-work-notes.md) | Notes on related papers |
